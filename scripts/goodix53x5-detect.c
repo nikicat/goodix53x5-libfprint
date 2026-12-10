@@ -518,9 +518,9 @@ probes_any_pid (guint16 pid)
 }
 
 static gboolean
-probes_533c (guint16 pid)
+probes_gm168sec (guint16 pid)
 {
-  return pid == 0x533c;
+  return pid == 0x533c || pid == 0x530c;
 }
 
 static const ProbeLayout probe_layouts[] = {
@@ -539,7 +539,7 @@ static const ProbeLayout probe_layouts[] = {
   },
   {
     .name = "wrapped framing, interface 0 (GM168SEC)",
-    .probes_pid = probes_533c,
+    .probes_pid = probes_gm168sec,
     .interface = 0,
     .ep_out = 0x01,
     .ep_in = 0x83,
@@ -1081,7 +1081,7 @@ out:
 static gboolean
 is_registered_pid (guint16 pid)
 {
-  return pid == 0x5335 || pid == 0x533c || pid == 0x5385 || pid == 0x5395;
+  return pid == 0x5335 || pid == 0x530c || pid == 0x533c || pid == 0x5385 || pid == 0x5395;
 }
 
 static gchar *

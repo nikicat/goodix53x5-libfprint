@@ -183,5 +183,5 @@ typedef struct
 
 /* 5335/5385/5395: direct framing on interface 1, GTLS, HTSEC MCU. */
 extern const GoodixFamily goodix_family_htsec;
-/* 533c: wrapped framing on interface 0, TLS 1.2-PSK, GM168SEC MCU. */
+/* 533c and 530c: wrapped framing on interface 0, TLS 1.2-PSK, GM168SEC MCU. */
 extern const GoodixFamily goodix_family_gm168sec;

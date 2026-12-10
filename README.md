@@ -4,10 +4,10 @@
 reverse-engineered and validated byte for byte.**
 
 This out-of-tree libfprint driver supports Goodix HTK32 USB fingerprint sensors
-with IDs `27c6:5335`, `27c6:533c`, `27c6:5385`, and `27c6:5395`. It implements
-the sensor protocol, image processing, enrollment, matching, anti-fake
-processing, and adaptive template updates without requiring Windows or
-proprietary Goodix binaries at runtime.
+with IDs `27c6:5335`, `27c6:530c`, `27c6:533c`, `27c6:5385`, and `27c6:5395`.
+It implements the sensor protocol, image processing, enrollment, matching,
+anti-fake processing, and adaptive template updates without requiring Windows
+or proprietary Goodix binaries at runtime.
 
 > [!IMPORTANT]
 > All development in this repository was performed with AI assistance. The
@@ -24,6 +24,10 @@ but have not received the same hardware validation. Check your sensor's ID with
 
 `27c6:533c` in the **Dell XPS 13 9310** is also supported. It has been tested
 on fewer laptops and without the byte-level validation of `27c6:5335`.
+
+`27c6:530c` in the **Dell G5 5590** is the same GF5288 behind a GM168SEC and
+runs the same family. It has been tested on one laptop: enrollment and 40
+verification cycles.
 
 Before installing on an unlisted Goodix USB device, run:
 
@@ -210,8 +214,8 @@ optional Windows key file enables shared-key operation without changing the
 default path. See the [Windows dual-boot migration guide](WINDOWS-DUAL-BOOT.md).
 
 > [!WARNING]
-> **`27c6:533c` only.** Once Windows Hello has used the sensor, this driver
-> cannot open it until you
+> **`27c6:533c` and `27c6:530c` only.** Once Windows Hello has used the
+> sensor, this driver cannot open it until you
 > [import the Windows key](WINDOWS-DUAL-BOOT.md#533c-windows-key-import).
 
 ## Limitations And Security
@@ -219,7 +223,8 @@ default path. See the [Windows dual-boot migration guide](WINDOWS-DUAL-BOOT.md).
 - This is an experimental, out-of-tree driver tied to pinned libfprint and
   fprintd revisions.
 - Hardware validation currently covers only the Dell XPS 13 9305 with the
-  `27c6:5335` sensor and the Dell XPS 13 9310 with the `27c6:533c` sensor.
+  `27c6:5335` sensor, the Dell XPS 13 9310 with the `27c6:533c` sensor and
+  the Dell G5 5590 with the `27c6:530c` sensor.
 - Fingerprint images and matching are handled on the host. This is not a
   match-on-chip or secure-element design.
 - A plaintext imported GTLS key is protected by filesystem permissions, not a
